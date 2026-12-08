@@ -1,0 +1,77 @@
+/* =========================================================
+ * WordPress / LP レスポンシブ崩れ修正（子テーマ・追加CSS用）
+ * ---------------------------------------------------------
+ * 方針:
+ *   既存テーマ本体を編集せず、外観 > カスタマイズ > 追加CSS
+ *   または子テーマ style.css へ安全に適用できるスコープ設計。
+ * ========================================================= */
+
+/* 1. 横スクロール崩れの根本防止 */
+.lp-wrapper,
+.lp-section {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.lp-wrapper img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 2. ヘッダー・ナビゲーションの折り返し崩れ解消 */
+.lp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+/* 3. 見出しサイズを画面幅に応じて滑らかに最適化 */
+.lp-hero-title {
+  font-size: clamp(1.35rem, 3.8vw, 2.25rem);
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 4. 3カラムカードをスマホでは自動で1カラム化 */
+.lp-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* 5. スマホで押しやすいCTAボタン（タップ領域 44px以上・高コントラスト） */
+.lp-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .lp-cta-btn {
+    width: 100%;
+  }
+}
+
+/* 6. 料金表・比較テーブルの横はみ出し対策 */
+.lp-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lp-table-scroll table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+}

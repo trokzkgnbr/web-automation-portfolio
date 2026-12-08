@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>業務自動化・スクレイピング・Web小改修 デモポートフォリオ</title>
+  <meta name="description" content="GAS自動集計・通知ツール、Pythonスクレイピング＆CSV整形、レスポンシブLP/WordPress小改修ビフォーアフターの動くデモ付きポートフォリオ。">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>自動化・Web小改修 デモポートフォリオ</a>
+      <nav class="nav-links" aria-label="ページ内メニュー">
+        <a href="#demo-gas">01 GAS自動集計</a>
+        <a href="#demo-scrape">02 スクレイピング＆CSV</a>
+        <a href="#demo-lp">03 レスポンシブ改修</a>
+        <a href="#flow">対応フロー</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-badge">すべてこのページ上で実際に操作できるインタラクティブデモ</div>
+      <h1>業務自動化・データ整形・Web小改修<br>動くデモポートフォリオ</h1>
+      <p>
+        日々の手作業（スプレッドシート集計・データ収集・CSV整形）の自動化から、
+        既存サイトやWordPressのスマホ表示崩れ修正まで、小さく早く確実に実装します。
+        下記3つのデモはすべてブラウザ上で操作・ダウンロード・表示比較が可能です。
+      </p>
+      <div class="skill-tags">
+        <span class="skill-tag">Google Apps Script (GAS)</span>
+        <span class="skill-tag">Slack / Gmail 自動通知</span>
+        <span class="skill-tag">Python スクレイピング</span>
+        <span class="skill-tag">Excel / CSV クレンジング</span>
+        <span class="skill-tag">HTML / CSS / WordPress 小改修</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo-gas">デモ① GAS集計を試す</a>
+        <a class="btn btn-outline" href="#demo-scrape">デモ② CSV整形を試す</a>
+        <a class="btn btn-outline" href="#demo-lp">デモ③ Before/Afterを比較</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- ==================== DEMO 1 ==================== -->
+    <section class="demo-section" id="demo-gas">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div>
+            <span class="demo-num">DEMO 01 / GOOGLE APPS SCRIPT</span>
+            <h2>GAS 自動集計・アラート通知ツール</h2>
+            <p>
+              スプレッドシートの売上・在庫・納期データを毎朝自動集計し、在庫不足や納期超過を検知して
+              Slack やメールへ定時レポートを送信する仕組みの動作デモです。表の数値を編集すると即座に集計・通知内容が更新されます。
+            </p>
+          </div>
+          <div class="demo-meta">
+            <span class="meta-pill">GAS / Spreadsheet</span>
+            <span class="meta-pill">Slack / Gmail連携</span>
+            <span class="meta-pill">最短 1〜3日納品</span>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="inline-label" for="gas-preset">サンプル切替:</label>
+              <select id="gas-preset" class="select-input">
+                <option value="alert">在庫不足＆納期超過あり</option>
+                <option value="normal">通常日（アラートなし）</option>
+                <option value="monthend">月末締めレポート</option>
+              </select>
+              <label class="inline-label" for="gas-threshold">在庫アラート閾値:</label>
+              <input id="gas-threshold" type="number" value="5" min="1" max="50" class="select-input" style="width:72px;">
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btn-gas-add" class="btn btn-outline btn-sm">＋ 行を追加</button>
+              <button type="button" id="btn-gas-run" class="btn btn-primary btn-sm">▶ 自動集計・通知を実行</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>案件・商品名</th><th>カテゴリ</th><th>金額(円)</th><th>在庫</th><th>期日</th><th>状態</th><th>自動判定</th>
+                </tr>
+              </thead>
+              <tbody id="gas-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="kpi-label">集計対象件数</div><div class="kpi-val" id="kpi-count">-</div></div>
+            <div class="kpi-box"><div class="kpi-label">売上合計</div><div class="kpi-val" id="kpi-amount">-</div></div>
+            <div class="kpi-box" id="kpi-stock-box"><div class="kpi-label">在庫不足アラート</div><div class="kpi-val" id="kpi-stock">-</div></div>
+            <div class="kpi-box" id="kpi-overdue-box"><div class="kpi-label">納期超過アラート</div><div class="kpi-val" id="kpi-overdue">-</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h3 style="margin:0 0 10px; font-size:0.95rem;">カテゴリ別 集計グラフ</h3>
+              <div id="gas-bars" class="bar-list"></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="margin:0; font-size:0.95rem;">自動送信メッセージ プレビュー</h3>
+                <div class="preview-tabs" style="margin:0;">
+                  <button type="button" class="tab-btn active" data-gas-channel="slack">Slack通知</button>
+                  <button type="button" class="tab-btn" data-gas-channel="mail">メール通知</button>
+                </div>
+              </div>
+              <div id="gas-preview" class="slack-box"></div>
+            </div>
+          </div>
+          <div id="gas-log" class="log-strip">実行待機中...</div>
+
+          <div class="details-grid">
+            <div class="shot-card">
+              <img class="zoomable-shot" src="./assets/screenshots/demo1-gas.png" alt="GAS自動集計・アラート通知ツールの動作画面スクリーンショット">
+              <div class="shot-caption"><span>実画面スクリーンショット（クリックで拡大）</span><span>GAS / 通知デモ</span></div>
+            </div>
+            <div class="explain-box">
+              <h3>導入効果とカスタマイズ範囲</h3>
+              <ul>
+                <li><strong>作業時間削減</strong>：毎朝30分の手集計・報告メール作成をトリガー実行で完全自動化。</li>
+                <li><strong>見落とし防止</strong>：在庫閾値割れ・納期超過のみを自動で強調通知し、確認漏れを防止。</li>
+                <li><strong>安全な認証管理</strong>：Webhook URLや宛先はコード直書きせず、GASの「スクリプトプロパティ」で管理。</li>
+                <li><strong>拡張例</strong>：Chatwork / LINE Messaging API / Gmail自動下書き / PDF請求書ドライブ保存にも対応可能。</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="code-details">
+            <summary>実際の Google Apps Script コードを見る（samples/gas_auto_report.gs）<span>▼ 開く</span></summary>
+            <pre><code id="code-gas">samples/gas_auto_report.gs を読み込み中...</code></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEMO 2 ==================== -->
+    <section class="demo-section" id="demo-scrape">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div>
+            <span class="demo-num">DEMO 02 / PYTHON SCRAPING &amp; CSV</span>
+            <h2>スクレイピング＆CSV自動整形パイプライン</h2>
+            <p>
+              表記ゆれ・全角数字・余分な改行・重複レコードが混在する生HTMLからデータを抽出し、
+              Excelで文字化けしない UTF-8（BOM付き）CSVへ一括整形するデモです。HTMLを直接編集して実行・CSVダウンロードできます。
+            </p>
+          </div>
+          <div class="demo-meta">
+            <span class="meta-pill">Python / BeautifulSoup</span>
+            <span class="meta-pill">Excel文字化け対策</span>
+            <span class="meta-pill">規約・負荷配慮設計</span>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="inline-label" for="scrape-preset">サンプルHTML:</label>
+              <select id="scrape-preset" class="select-input">
+                <option value="ec">架空EC商品リスト（重複・全角混在）</option>
+                <option value="shop">架空店舗・スペース一覧</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btn-scrape-run" class="btn btn-primary btn-sm">▶ 抽出＆クレンジングを実行</button>
+              <button type="button" id="btn-csv-dl" class="btn btn-success btn-sm">⬇ 整形済みCSVをダウンロード</button>
+            </div>
+          </div>
+
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" id="opt-dedup" class="scrape-opt" checked> 重複行を自動除去</label>
+            <label class="check-item"><input type="checkbox" id="opt-price" class="scrape-opt" checked> 価格を半角数値に正規化</label>
+            <label class="check-item"><input type="checkbox" id="opt-norm" class="scrape-opt" checked> 全角英数・空白・表記ゆれ統一</label>
+            <label class="check-item"><input type="checkbox" id="opt-instock" class="scrape-opt"> 在庫ありのみ抽出</label>
+            <label class="check-item"><input type="checkbox" id="opt-bom" checked> Excel文字化け防止（UTF-8 BOM）</label>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h3 style="margin:0 0 8px; font-size:0.9rem;">Before：抽出元の生HTML（編集可能）</h3>
+              <textarea id="scrape-html" class="code-textarea" spellcheck="false"></textarea>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px; font-size:0.9rem;">After：整形済みデータ（プレビュー）</h3>
+              <div class="kpi-grid" style="margin-bottom:12px;">
+                <div class="kpi-box"><div class="kpi-label">入力カード数</div><div class="kpi-val" id="sc-raw-count">-</div></div>
+                <div class="kpi-box success"><div class="kpi-label">整形後出力</div><div class="kpi-val" id="sc-clean-count">-</div></div>
+                <div class="kpi-box warning"><div class="kpi-label">重複除去</div><div class="kpi-val" id="sc-dup-count">-</div></div>
+                <div class="kpi-box"><div class="kpi-label">正規化セル</div><div class="kpi-val" id="sc-fix-count">-</div></div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" style="min-width:460px;">
+                  <thead>
+                    <tr><th>SKU</th><th>名称</th><th>カテゴリ</th><th>価格</th><th>状態</th><th>備考</th></tr>
+                  </thead>
+                  <tbody id="scrape-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div id="scrape-log" class="log-strip">実行待機中...</div>
+
+          <div class="details-grid">
+            <div class="shot-card">
+              <img class="zoomable-shot" src="./assets/screenshots/demo2-scraping.png" alt="スクレイピング＆CSV自動整形パイプラインの動作画面スクリーンショット">
+              <div class="shot-caption"><span>実画面スクリーンショット（クリックで拡大）</span><span>抽出・CSV出力</span></div>
+            </div>
+            <div class="explain-box">
+              <h3>実務向けの品質・安全性ポイント</h3>
+              <ul>
+                <li><strong>表記ゆれ一括吸収</strong>：「￥３，９８０（税込）」「3,980円」を数値 <code>3980</code> へ統一し、そのままExcel集計可能に。</li>
+                <li><strong>Excel文字化けゼロ</strong>：BOM付きUTF-8（<code>utf-8-sig</code>）で出力するため、ダブルクリックで即開けます。</li>
+                <li><strong>規約・負荷への配慮</strong>：<code>robots.txt</code> 確認・アクセス間隔制御（スリープ）・リトライ処理を標準実装します。</li>
+                <li><strong>対応範囲</strong>：静的HTML（BeautifulSoup）だけでなく、動的ページ（Playwright）や既存CSV/Excel同士の名寄せ整形も対応。</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="code-details">
+            <summary>実際の Python スクリプトを見る（samples/scraper_csv_cleaner.py）<span>▼ 開く</span></summary>
+            <pre><code id="code-scrape">samples/scraper_csv_cleaner.py を読み込み中...</code></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEMO 3 ==================== -->
+    <section class="demo-section" id="demo-lp">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div>
+            <span class="demo-num">DEMO 03 / RESPONSIVE LP &amp; WORDPRESS FIX</span>
+            <h2>レスポンシブLP／WordPress小改修 ビフォーアフター</h2>
+            <p>
+              「スマホで見ると横にはみ出す」「カードが潰れる」「ボタンが押しにくい」といった既存LP・WordPressサイトの表示崩れを、
+              テーマ本体を壊さず<strong>子テーマ／追加CSSのみ</strong>で安全に解消する比較デモです。
+            </p>
+          </div>
+          <div class="demo-meta">
+            <span class="meta-pill">HTML / CSS</span>
+            <span class="meta-pill">WordPress 追加CSS</span>
+            <span class="meta-pill">1箇所修正から対応</span>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="inline-label" for="lp-mode">表示モード:</label>
+              <select id="lp-mode" class="select-input">
+                <option value="compare" selected>Before / After 並置比較（おすすめ）</option>
+                <option value="before">Before のみ（崩れ再現）</option>
+                <option value="after">After のみ（修正後）</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <label class="inline-label" for="lp-width">画面幅シミュレート:</label>
+              <select id="lp-width" class="select-input">
+                <option value="375px" selected>スマホ（375px）</option>
+                <option value="520px">小型タブレット（520px）</option>
+                <option value="100%">PCフル幅（100%）</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="lp-stage" class="lp-stage-wrap"></div>
+
+          <div class="details-grid">
+            <div class="shot-card">
+              <img class="zoomable-shot" src="./assets/screenshots/demo3-responsive.png" alt="レスポンシブLP／WordPress小改修ビフォーアフター比較スクリーンショット">
+              <div class="shot-caption"><span>スマホ幅 Before / After 比較キャプチャ（拡大可）</span><span>レスポンシブ改修</span></div>
+            </div>
+            <div class="explain-box">
+              <h3>この改修で解決している4つの典型課題</h3>
+              <ul>
+                <li><strong>横スクロール崩れ解消</strong>：固定幅（<code>560px</code>）や <code>white-space: nowrap</code> を排し、画面幅内に完全収容。</li>
+                <li><strong>3カラム潰れ対策</strong>：CSS Grid（<code>auto-fit</code>）でスマホ時は自動で縦積みにし、文章の可読性を確保。</li>
+                <li><strong>CTA視認性・タップ性改善</strong>：タップ領域を <code>44px</code> 以上・高コントラスト配色へ改善し離脱を防止。</li>
+                <li><strong>テーマ非破壊の安全適用</strong>：WordPress管理画面の「追加CSS」または子テーマ反映のため、アップデート時も崩れにくい設計。</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="code-details">
+            <summary>実際の追加CSSスニペットを見る（samples/wp_responsive_fix.css）<span>▼ 開く</span></summary>
+            <pre><code id="code-lp">samples/wp_responsive_fix.css を読み込み中...</code></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLOW ==================== -->
+    <section class="demo-section" id="flow">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div>
+            <span class="demo-num">WORKFLOW</span>
+            <h2>ご依頼〜納品までの進め方</h2>
+            <p>「関数・GASのエラー1件だけ直したい」「この1ページだけスマホ崩れを直したい」といった小規模なご依頼も歓迎しています。</p>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="flow-grid">
+            <div class="flow-step">
+              <div class="step-num">STEP 01</div>
+              <h3>ヒアリング・要件整理</h3>
+              <p>現状のシート構成・エラー内容・対象URLなどを伺い、最短で解決できる実装方針とお見積りを提示します。</p>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">STEP 02</div>
+              <h3>小規模検証・動作デモ共有</h3>
+              <p>認識ズレを防ぐため、可能な範囲でダミーデータによる動作確認・プレビューを先に共有します。</p>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">STEP 03</div>
+              <h3>実装・テスト</h3>
+              <p>例外処理・文字コード対策・スマホ実機幅チェックまで実施し、保守しやすいコードで仕上げます。</p>
+            </div>
+            <div class="flow-step">
+              <div class="step-num">STEP 04</div>
+              <h3>納品・かんたん手順書</h3>
+              <p>納品物とあわせて「トリガー設定方法」「CSV実行手順」「元に戻す方法」を分かりやすくお渡しします。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0 0 6px;"><strong>業務自動化・データ整形・Web小改修 デモポートフォリオ</strong></p>
+      <p style="margin:0;">
+        本ページ内のデータ・企業名・店舗名・数値はすべて動作検証用の架空サンプルです。<br>
+        ご相談・お見積りは、クラウドワークス・ココナラの各メッセージ画面よりお問い合わせください。
+      </p>
+    </div>
+  </footer>
+
+  <div id="img-modal" class="modal" role="dialog" aria-label="スクリーンショット拡大表示">
+    <img id="modal-img" src="" alt="拡大スクリーンショット">
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
