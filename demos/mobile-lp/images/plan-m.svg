@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="軽トラ積み放題プランのアイコン">
+  <rect width="80" height="80" rx="16" fill="#fff7ed"/>
+  <rect x="14" y="34" width="32" height="18" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="2.5"/>
+  <rect x="16" y="21" width="13" height="13" rx="2" fill="#fbbf24"/>
+  <rect x="30" y="18" width="14" height="16" rx="2" fill="#fdba74"/>
+  <path d="M46 28 h14 c4 0 7 3 8 7 l2 9 v8 h-24 z" fill="#f97316"/>
+  <rect x="50" y="32" width="12" height="9" rx="2" fill="#ffedd5"/>
+  <circle cx="26" cy="54" r="6" fill="#1e293b"/>
+  <circle cx="58" cy="54" r="6" fill="#1e293b"/>
+</svg>

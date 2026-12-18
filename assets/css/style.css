@@ -289,6 +289,33 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; m
 .mock-lp.is-after th { background: #f1f5f9; text-align: left; }
 .mock-lp.is-after th, .mock-lp.is-after td { border: 1px solid #e2e8f0; padding: 7px 8px; }
 
+/* Demo 4 Mobile LP Live Preview */
+.mobile-lp-stage {
+  background: #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.phone-preview-shell {
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: width 0.25s ease;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.phone-preview-iframe {
+  width: 100%;
+  height: 620px;
+  border: 0;
+  display: block;
+  background: #ffffff;
+}
+
 /* Screenshot & Explanation Block */
 .details-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));

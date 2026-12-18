@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="不用品回収の軽トラックとスタッフのイラスト">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+    <linearGradient id="truckBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="640" height="360" rx="24" fill="url(#sky)"/>
+  <!-- Soft clouds -->
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="120" cy="72" rx="46" ry="18"/>
+    <ellipse cx="152" cy="68" rx="34" ry="16"/>
+    <ellipse cx="510" cy="84" rx="52" ry="18"/>
+    <ellipse cx="472" cy="82" rx="30" ry="14"/>
+  </g>
+  <!-- Distant houses -->
+  <g fill="#cbd5e1" opacity="0.55">
+    <rect x="44" y="182" width="66" height="72" rx="4"/>
+    <polygon points="36,184 77,148 118,184"/>
+    <rect x="128" y="196" width="54" height="58" rx="4"/>
+    <polygon points="122,198 155,170 188,198"/>
+    <rect x="498" y="186" width="84" height="68" rx="4"/>
+    <polygon points="490,188 540,150 590,188"/>
+  </g>
+  <!-- Road -->
+  <rect x="0" y="254" width="640" height="106" fill="#e2e8f0"/>
+  <rect x="0" y="254" width="640" height="8" fill="#cbd5e1"/>
+  <g fill="#ffffff" opacity="0.9">
+    <rect x="48" y="302" width="54" height="8" rx="4"/>
+    <rect x="164" y="302" width="54" height="8" rx="4"/>
+    <rect x="280" y="302" width="54" height="8" rx="4"/>
+    <rect x="396" y="302" width="54" height="8" rx="4"/>
+    <rect x="512" y="302" width="54" height="8" rx="4"/>
+  </g>
+
+  <!-- Truck shadow -->
+  <ellipse cx="305" cy="276" rx="166" ry="14" fill="#94a3b8" opacity="0.35"/>
+
+  <!-- Cargo items neatly stacked -->
+  <rect x="166" y="144" width="66" height="58" rx="6" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>
+  <line x1="166" y1="166" x2="232" y2="166" stroke="#d97706" stroke-width="2.5"/>
+  <rect x="236" y="132" width="58" height="70" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+  <circle cx="265" cy="170" r="14" fill="#cbd5e1"/>
+  <rect x="246" y="140" width="38" height="8" rx="3" fill="#94a3b8"/>
+  <rect x="298" y="156" width="44" height="46" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+
+  <!-- Truck cargo bed -->
+  <rect x="150" y="198" width="206" height="54" rx="8" fill="#ffffff" stroke="#059669" stroke-width="4"/>
+  <rect x="158" y="206" width="190" height="22" rx="4" fill="#ecfdf5"/>
+  <text x="253" y="222" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#047857">そらまめ便 軽トラパック</text>
+
+  <!-- Truck cab -->
+  <path d="M356 164 h66 c14 0 24 8 28 22 l12 36 v30 h-106 z" fill="url(#truckBody)"/>
+  <path d="M372 176 h44 c8 0 14 4 17 14 l7 20 h-68 z" fill="#e0f2fe"/>
+  <rect x="444" y="222" width="14" height="10" rx="3" fill="#fde047"/>
+  <rect x="366" y="222" width="24" height="6" rx="3" fill="#a7f3d0"/>
+
+  <!-- Wheels -->
+  <g>
+    <circle cx="214" cy="256" r="24" fill="#1e293b"/>
+    <circle cx="214" cy="256" r="11" fill="#cbd5e1"/>
+    <circle cx="408" cy="256" r="24" fill="#1e293b"/>
+    <circle cx="408" cy="256" r="11" fill="#cbd5e1"/>
+  </g>
+
+  <!-- Friendly Staff holding box -->
+  <g transform="translate(476, 134)">
+    <!-- Legs -->
+    <rect x="22" y="96" width="14" height="42" rx="6" fill="#1e3a8a"/>
+    <rect x="42" y="96" width="14" height="42" rx="6" fill="#1e3a8a"/>
+    <!-- Body -->
+    <rect x="16" y="48" width="46" height="54" rx="14" fill="#10b981"/>
+    <!-- Head -->
+    <circle cx="39" cy="26" r="18" fill="#fde68a"/>
+    <!-- Cap -->
+    <path d="M21 22 c2 -14 34 -14 36 0 z" fill="#047857"/>
+    <rect x="17" y="19" width="26" height="5" rx="2.5" fill="#047857"/>
+    <!-- Smile -->
+    <circle cx="33" cy="26" r="2" fill="#1e293b"/>
+    <circle cx="44" cy="26" r="2" fill="#1e293b"/>
+    <path d="M34 33 q5 5 10 0" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Cardboard box in hands -->
+    <rect x="-8" y="56" width="44" height="32" rx="5" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+    <line x1="-8" y1="68" x2="36" y2="68" stroke="#b45309" stroke-width="2"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#f59e0b">
+    <path d="M98 118 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+    <path d="M446 106 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/>
+  </g>
+
+  <!-- Badge -->
+  <g transform="translate(26, 22)">
+    <rect width="214" height="34" rx="17" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <circle cx="20" cy="17" r="6" fill="#10b981"/>
+    <text x="34" y="22" font-family="sans-serif" font-size="13" font-weight="800" fill="#065f46">即日30分〜スピード回収</text>
+  </g>
+</svg>

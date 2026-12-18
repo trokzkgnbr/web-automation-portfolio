@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="軽トラ半載せプランのアイコン">
+  <rect width="80" height="80" rx="16" fill="#ecfdf5"/>
+  <rect x="16" y="34" width="30" height="18" rx="3" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+  <rect x="20" y="24" width="14" height="10" rx="2" fill="#fbbf24"/>
+  <path d="M46 28 h14 c4 0 7 3 8 7 l2 9 v8 h-24 z" fill="#10b981"/>
+  <rect x="50" y="32" width="12" height="9" rx="2" fill="#e0f2fe"/>
+  <circle cx="27" cy="54" r="6" fill="#1e293b"/>
+  <circle cx="58" cy="54" r="6" fill="#1e293b"/>
+</svg>

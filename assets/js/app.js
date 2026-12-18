@@ -490,6 +490,18 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lp-mode').addEventListener('change', renderLpDemo);
   document.getElementById('lp-width').addEventListener('change', renderLpDemo);
 
+  // Demo 4 (Mobile LP preview width switcher)
+  const mlpWidth = document.getElementById('mlp-width');
+  const mlpShell = document.getElementById('mlp-shell');
+  const mlpBarLabel = document.getElementById('mlp-bar-label');
+  if (mlpWidth && mlpShell) {
+    mlpWidth.addEventListener('change', (e) => {
+      const w = e.target.value;
+      mlpShell.style.width = w;
+      if (mlpBarLabel) mlpBarLabel.textContent = `実物ライブプレビュー（幅 ${w}）`;
+    });
+  }
+
   // Lightbox for screenshots
   const modal = document.getElementById('img-modal');
   const modalImg = document.getElementById('modal-img');

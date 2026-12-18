@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>業務自動化・スクレイピング・Web小改修 デモポートフォリオ</title>
-  <meta name="description" content="GAS自動集計・通知ツール、Pythonスクレイピング＆CSV整形、レスポンシブLP/WordPress小改修ビフォーアフターの動くデモ付きポートフォリオ。">
+  <title>業務自動化・スクレイピング・スマホLP制作 デモポートフォリオ</title>
+  <meta name="description" content="GAS自動集計・通知ツール、Pythonスクレイピング＆CSV整形、レスポンシブLP/WordPress小改修、電話・LINE固定CTA付きスマホLP実物デモのポートフォリオ。">
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
@@ -15,6 +15,7 @@
         <a href="#demo-gas">01 GAS自動集計</a>
         <a href="#demo-scrape">02 スクレイピング＆CSV</a>
         <a href="#demo-lp">03 レスポンシブ改修</a>
+        <a href="#demo-mobile-lp">04 スマホLPデモ</a>
         <a href="#flow">対応フロー</a>
       </nav>
     </div>
@@ -23,23 +24,25 @@
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-badge">すべてこのページ上で実際に操作できるインタラクティブデモ</div>
-      <h1>業務自動化・データ整形・Web小改修<br>動くデモポートフォリオ</h1>
+      <h1>業務自動化・データ整形・スマホLP制作<br>動くデモポートフォリオ</h1>
       <p>
         日々の手作業（スプレッドシート集計・データ収集・CSV整形）の自動化から、
-        既存サイトやWordPressのスマホ表示崩れ修正まで、小さく早く確実に実装します。
-        下記3つのデモはすべてブラウザ上で操作・ダウンロード・表示比較が可能です。
+        店舗向けスマホLP制作・WordPressのスマホ表示崩れ修正まで、小さく早く確実に実装します。
+        下記4つのデモはすべてブラウザ上で操作・ダウンロード・実機幅プレビューが可能です。
       </p>
       <div class="skill-tags">
         <span class="skill-tag">Google Apps Script (GAS)</span>
         <span class="skill-tag">Slack / Gmail 自動通知</span>
         <span class="skill-tag">Python スクレイピング</span>
         <span class="skill-tag">Excel / CSV クレンジング</span>
+        <span class="skill-tag">スマホ特化LP制作</span>
         <span class="skill-tag">HTML / CSS / WordPress 小改修</span>
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#demo-gas">デモ① GAS集計を試す</a>
         <a class="btn btn-outline" href="#demo-scrape">デモ② CSV整形を試す</a>
         <a class="btn btn-outline" href="#demo-lp">デモ③ Before/Afterを比較</a>
+        <a class="btn btn-success" href="./demos/mobile-lp/">デモ④ スマホLP実物を見る ↗</a>
       </div>
     </div>
   </section>
@@ -294,6 +297,75 @@
             <summary>実際の追加CSSスニペットを見る（samples/wp_responsive_fix.css）<span>▼ 開く</span></summary>
             <pre><code id="code-lp">samples/wp_responsive_fix.css を読み込み中...</code></pre>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEMO 4 ==================== -->
+    <section class="demo-section" id="demo-mobile-lp">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div>
+            <span class="demo-num">DEMO 04 / MOBILE LANDING PAGE</span>
+            <h2>スマホ特化LPデモ（架空店舗：不用品回収）</h2>
+            <p>
+              地域密着の店舗・出張サービス（不用品回収・整体・修理等）を想定したスマホ向け1枚完結LPの実物デモです。
+              スクロール中も常に押しやすい<strong>電話・LINEの画面下固定CTA</strong>、軽量SVG画像による高速表示、320px〜スマホ幅で崩れない設計をご確認いただけます。
+            </p>
+          </div>
+          <div class="demo-meta">
+            <span class="meta-pill">スマホファースト設計</span>
+            <span class="meta-pill">電話・LINE下部固定CTA</span>
+            <span class="meta-pill">超軽量・外部依存ゼロ</span>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="inline-label" for="mlp-width">スマホ幅プレビュー:</label>
+              <select id="mlp-width" class="select-input">
+                <option value="375px" selected>標準スマホ（375px）</option>
+                <option value="320px">小型スマホ（320px）</option>
+                <option value="414px">大型スマホ（414px）</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <a class="btn btn-primary btn-sm" href="./demos/mobile-lp/">📱 スマホLP実物ページを開く</a>
+              <a class="btn btn-outline btn-sm" href="./demos/mobile-lp/" target="_blank" rel="noopener">別タブで開く ↗</a>
+            </div>
+          </div>
+
+          <div class="mobile-lp-stage">
+            <div class="phone-preview-shell" id="mlp-shell" style="width:375px;">
+              <div class="lp-frame-bar">
+                <span id="mlp-bar-label">実物ライブプレビュー（幅 375px）</span>
+                <span class="tag-after">スクロール・CTA操作可</span>
+              </div>
+              <iframe
+                class="phone-preview-iframe"
+                src="./demos/mobile-lp/?embed=1"
+                title="スマホ特化LPデモ（すっきり回収 そらまめ便）"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="shot-card">
+              <img class="zoomable-shot" src="./assets/screenshots/demo4-mobile-lp.png" alt="スマホ特化LPデモ（すっきり回収 そらまめ便）のスマホ幅表示スクリーンショット">
+              <div class="shot-caption"><span>スマホ幅実表示キャプチャ（クリックで拡大）</span><span>電話・LINE固定CTA</span></div>
+            </div>
+            <div class="explain-box">
+              <h3>スマホLP制作で重視している4つのポイント</h3>
+              <ul>
+                <li><strong>電話・LINEの画面下固定CTA</strong>：スクロール位置にかかわらず常に下部へ固定。タップ領域 <code>54px</code>・iOSセーフエリア対応・フッター被り防止まで実装。</li>
+                <li><strong>超軽量・高速表示</strong>：重い外部ライブラリやWebフォントを使わず、軽量SVGイラスト（計5点・合計約10KB）と最小限のCSSでモバイル回線でも即表示。</li>
+                <li><strong>最小320px幅でも崩れない構造</strong>：<code>overflow-x: clip</code> と流体グリッドで横はみ出しゼロ。小型端末から大画面スマホ・PCまで一貫して見やすく表示。</li>
+                <li><strong>業種に合わせた短納期カスタマイズ</strong>：不用品回収・整体院・ハウスクリーニング・買取店などの文言・写真・LINE URL差し替え＋GA4計測タグ設置にも対応。</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
